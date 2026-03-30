@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -28.8, "left": 81.64, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 217.2,
+      "left": 128.6,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": 288, "left": 133.8, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 509, "left": -48, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay2", "top": 374.6, "left": -48, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay3", "top": 240.2, "left": -48, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 351.6,
+      "left": 128.6,
+      "attrs": { "color": "orange" }
+    },
+    { "type": "wokwi-gnd", "id": "gnd2", "top": 422.4, "left": 133.8, "attrs": {} },
+    { "type": "wokwi-led", "id": "led3", "top": 486, "left": 128.6, "attrs": { "color": "red" } },
+    { "type": "wokwi-gnd", "id": "gnd3", "top": 556.8, "left": 133.8, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc4", "top": 231.16, "left": 96, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc1", "top": 365.56, "left": 96, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc2", "top": 499.96, "left": 96, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -172.5,
+      "left": 177,
+      "attrs": { "temperature": "40.6", "humidity": "67" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": 72.3,
+      "left": 317.7,
+      "rotate": 90,
+      "attrs": { "distance": "242" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -149.6,
+      "left": 261.42,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 150.2,
+      "left": 220.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -122.4,
+      "left": -94.2,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": 105.6,
+      "left": 441.6,
+      "rotate": 90,
+      "attrs": { "text": "Distance" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "led1:A", "relay3:NO", "green", [ "v0" ] ],
+    [ "led1:C", "gnd1:GND", "green", [ "v0" ] ],
+    [ "relay2:NO", "led2:A", "green", [ "h0" ] ],
+    [ "led2:C", "gnd2:GND", "green", [ "v0" ] ],
+    [ "relay1:NO", "led3:A", "green", [ "h0" ] ],
+    [ "led3:C", "gnd3:GND", "green", [ "v0" ] ],
+    [ "esp:3V3", "relay3:VCC", "red", [ "h-163.05", "v278.4" ] ],
+    [ "relay2:VCC", "esp:3V3", "red", [ "h-28.8", "v-403.2" ] ],
+    [ "relay1:VCC", "esp:3V3", "red", [ "h-28.8", "v-528" ] ],
+    [ "relay3:GND", "esp:GND.1", "black", [ "h-19.2", "v-115.6" ] ],
+    [ "relay2:GND", "esp:GND.1", "black", [ "h-19.2", "v-288.4" ] ],
+    [ "relay1:GND", "esp:GND.1", "black", [ "h-19.2", "v-413.2" ] ],
+    [ "relay3:IN", "esp:27", "green", [ "h-9.6", "v-0.2", "h-28.8", "v-182.4" ] ],
+    [ "relay2:IN", "esp:26", "green", [ "h-48", "v-336.2" ] ],
+    [ "relay1:IN", "esp:25", "green", [ "h-57.6", "v-470.6" ] ],
+    [ "vcc4:VCC", "relay3:COM", "red", [ "v0" ] ],
+    [ "vcc1:VCC", "relay2:COM", "red", [ "v0" ] ],
+    [ "vcc2:VCC", "relay1:COM", "red", [ "v0" ] ],
+    [ "esp:GND.2", "dht1:GND", "black", [ "v0", "h105.6" ] ],
+    [ "esp:17", "dht1:SDA", "green", [ "h0" ] ],
+    [ "esp:3V3", "dht1:VCC", "red", [ "h0.15", "v-38.4", "h105.6" ] ],
+    [ "pir1:OUT", "esp:16", "green", [ "v0" ] ],
+    [ "esp:4", "ultrasonic1:TRIG", "green", [ "h172.8" ] ],
+    [ "ultrasonic1:ECHO", "esp:0", "green", [ "h0" ] ],
+    [ "pir1:VCC", "esp:3V3", "red", [ "v19.2", "h-211.35" ] ],
+    [ "pir1:VCC", "ultrasonic1:VCC", "red", [ "v153.6", "h28.8", "v9.6" ] ],
+    [ "ultrasonic1:GND", "esp:GND.2", "black", [ "h-134.4", "v-135.6" ] ],
+    [ "pir1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "esp:34", "bz1:2", "green", [ "h0" ] ],
+    [ "esp:15", "btn1:1.l", "green", [ "h19.2", "v19.2" ] ],
+    [ "btn1:2.r", "esp:GND.2", "black", [ "h29", "v-182.2" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
